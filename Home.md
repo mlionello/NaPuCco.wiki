@@ -1,19 +1,19 @@
 Welcome to the NaPuCco wiki!
 
 ### Step 1: Generating volumes <a name="genvol"/>
-Volumes carrying effected and non-effected voxels can be generated calling generate_volumes. Fo
+Volumes of effected and non-effected voxels can be generated calling generate_volumes.
 
-  - **generate_volumes(nb_subjects, nb_features, nb_timepoints, nb_outfeat, r2_target)_**: it will generate nb_subjects volumes with nb_features regressors and nb_timepoints timepoints. the volume is composed by nb_outfeat voxels. For each volume, a R2 target effect for all its voxel is sampled from $\mathcal{N}$(r2mu, r2std) when **r2_target=[r2mu, r2std]**. [DEPRECATED: If r2_target is given empty, volumes will be still considered as effected but composed by voxels non-effected; see below to build non-effected volumes.]
+  - **generate_volumes(nb_vols, nb_features, nb_timepoints, nb_outfeat, r2_target)_**: it will generate nb_subjects volumes with nb_features regressors and nb_timepoints timepoints. the volume is composed by nb_outfeat voxels. For each volume, a R2 target effect for all its voxel is sampled from $\mathcal{N}$(r2mu, r2std) when **r2_target=[r2mu, r2std]**. [DEPRECATED: If r2_target is given empty, volumes will be still considered as effected but composed by voxels non-effected; see below to build non-effected volumes.]
   
-  - **generate_volumes(nb_subjects, nb_features, nb_timepoints, nb_outfeat, r2_target, [] 'greater_dist', 1)_** with a large **nb_subjects**>400 when **greater_dist** is set to 1
+  - **generate_volumes(nb_vols, nb_features, nb_timepoints, nb_outfeat, r2_target, [] 'greater_dist', 1)_** with a large **nb_subjects**>400 when **greater_dist** is set to 1
   the volumes will be generated to fit a broad distribution of R2. By doing in this way, it will not be necessary to generate different set of volumes to investigate different different R2. The distribution is given in the function **getR2_fromdist()** inside *generators/create_subject.m_
   
   - By default the variability of the R2 in each volume is given by the variability passed by the parameter **_vc_correction(..., 'threshold', 0.002)_**.
   Variance within each volume can be controlled via **_vc_correction(..., 'vox_variability', 0)_**.
   
-  - **generate_volumes(nb_subjects, nb_features, nb_timepoints, 0, [], 'nb_noneff_voxel', nb_outfeat)_** in this case the volume will be composed by 0 effected voxels and nb_outfeat of non-effected voxels (voxels not carrying effects). The generated volume will be stored in _subj_XXX.m_ file in the variable datanull.
+  - **generate_volumes(nb_vols, nb_features, nb_timepoints, 0, [], 'nb_noneff_voxel', nb_outfeat)_** in this case the volume will be composed by 0 effected voxels and nb_outfeat of non-effected voxels (voxels not carrying effects). The generated volume will be stored in _subj_XXX.m_ file in the variable datanull.
   
-  - **generate_volumes(nb_subjects, nb_features, nb_timepoints, nb_outfeat_eff, r2_target, 'nb_noneff_voxel', nb_outfeat_noneff)_** will generate nb_subjects volumes files , _subj_{1...nb_subjects}.m_, containing both variable _data_ and _datanull_
+  - **generate_volumes(nb_vols, nb_features, nb_timepoints, nb_outfeat_eff, r2_target, 'nb_noneff_voxel', nb_outfeat_noneff)_** will generate nb_vols volumes files , _subj_{1...nb_subjects}.m_, containing both variable _data_ and _datanull_
   
   - **generate_volumes(... 'numb_permutations', 2000)_** it will generate 2000 timepoints shuffling synchronized with the other volumes and other voxels within the same generation. The shuffling schema is stored in _hyparams.mat_ file
 
